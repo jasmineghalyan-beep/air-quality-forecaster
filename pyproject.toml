@@ -1,0 +1,9 @@
+[project]
+name = "air-quality-forecaster"
+version = "0.1.0"
+description = "72-hour air pollution forecaster and school alert system"
+authors = [ { name = "Jasmine Ghalyan" } ]
+
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
