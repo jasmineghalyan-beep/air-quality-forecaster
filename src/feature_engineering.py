@@ -1,3 +1,4 @@
+"""Feature engineering helpers: lagging, rolling, physics-informed metrics, and fallbacks."""
 import numpy as np
 import pandas as pd
 from typing import List
@@ -29,6 +30,9 @@ def add_physics_informed(df: pd.DataFrame) -> pd.DataFrame:
     out["temp_roll6_mean"] = out.groupby("station_id")["temp"].rolling(window=6, min_periods=1).mean().reset_index(0, drop=True)
     out["thermal_inversion_proxy"] = (out["temp"] - out["temp_roll6_mean"]) / out["humidity"].replace(0, np.nan)
     out["thermal_inversion_proxy"] = out["thermal_inversion_proxy"].fillna(0)
+    # cap extreme values to reduce influence of outliers in small datasets
+    out["ventilation_index"] = out["ventilation_index"].clip(lower=0)
+    out["thermal_inversion_proxy"] = out["thermal_inversion_proxy"].clip(-5, 5)
     return out
 
 
